@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/gym_reservation_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:12345}
+    cloud:
+      vault:
+        enabled: false
+
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 3s
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+
+reservation:
+  cache:
+    redis-enabled: ${RESERVATION_REDIS_ENABLED:false}
+  kafka:
+    enabled: ${RESERVATION_KAFKA_ENABLED:false}
+    topic:
+      lifecycle: ${RESERVATION_LIFECYCLE_TOPIC:reservation-lifecycle-events}
+      notifications: ${RESERVATION_NOTIFICATION_TOPIC:notification-events}
+
+
